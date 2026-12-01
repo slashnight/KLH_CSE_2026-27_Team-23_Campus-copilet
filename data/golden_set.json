@@ -1,0 +1,522 @@
+[
+  {
+    "id": "GS-001",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "What is the minimum attendance required to appear for end-semester examinations?",
+    "expected_answer": "Students must maintain at least 75% overall attendance, with condonation up to 65% on medical grounds.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-002",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "How is CGPA calculated on the 10-point grading scale?",
+    "expected_answer": "CGPA is the credit-weighted average of grade points earned across all completed semesters.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-003",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "What are the course outcomes and syllabus topics for 25CS2207E?",
+    "expected_answer": "25CS2207E covers Natural Language Processing, transformers, RAG pipelines, and LLM evaluation.",
+    "expected_abstain": false,
+    "source_doc_hint": "syllabi_25CS2207E.pdf",
+    "course_code": "25CS2207E"
+  },
+  {
+    "id": "GS-004",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "What is the minimum grade point required to pass a theory course?",
+    "expected_answer": "A minimum of 40% in end-semester exam and 50% aggregate is required to pass.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-005",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "Can a student apply for revaluation of end-semester answer scripts?",
+    "expected_answer": "Yes, within 7 working days of result publication by paying the prescribed revaluation fee.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-006",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "What is the penalty for examination malpractice?",
+    "expected_answer": "Malpractice cases are referred to the Malpractice Committee and may result in cancellation of all exams for that semester.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-007",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "How many credits are required for B.Tech honors degree?",
+    "expected_answer": "An additional 20 credits beyond the standard 160 credits with CGPA >= 8.0 and no backlogs.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-008",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "What is the supplementary examination registration window?",
+    "expected_answer": "Supplementary exam registration opens 10 days after regular results are declared.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-009",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "How does medical condonation work for 65% to 74.9% attendance?",
+    "expected_answer": "Students between 65% and 74.9% must submit a medical certificate and pay the condonation fee before hall ticket issue.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-010",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "What happens if attendance falls below 65%?",
+    "expected_answer": "Students below 65% attendance are detained and must re-register for the course in the next offering.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-011",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "What is the maximum duration allowed to complete the B.Tech program?",
+    "expected_answer": "Students must complete all degree requirements within 8 academic years from the date of admission.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-012",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "Are NPTEL/MOOC credits transferable toward open electives?",
+    "expected_answer": "Up to 12 credits from approved NPTEL/SWAYAM courses can be transferred with prior HoD approval.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-013",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "When are hall tickets released for end-semester exams?",
+    "expected_answer": "Hall tickets are issued 5 days prior to the first examination after attendance and fee clearance.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-014",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "What is the grading scale for O, A+, and A grades?",
+    "expected_answer": "O corresponds to 10 grade points, A+ to 9, and A to 8.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-015",
+    "language": "en",
+    "category": "policy_qa",
+    "question": "Can I drop an elective course after the add/drop deadline?",
+    "expected_answer": "No, course drops are not permitted after the two-week add/drop window at semester start.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-016",
+    "language": "te",
+    "category": "policy_qa",
+    "question": "సెమిస్టర్ పరీక్షలకు హాజరు కావడానికి కనీస హాజరు శాతం ఎంత?",
+    "expected_answer": "కనీసం 75% హాజరు తప్పనిసరి; వైద్య కారణాలతో 65% వరకు కండోనేషన్ అనుమతించబడుతుంది.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-017",
+    "language": "te",
+    "category": "policy_qa",
+    "question": "65% కంటే తక్కువ హాజరు ఉంటే ఏమవుతుంది?",
+    "expected_answer": "65% కంటే తక్కువ హాజరు ఉన్న విద్యార్థులు డిటైన్ చేయబడతారు.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-018",
+    "language": "te",
+    "category": "policy_qa",
+    "question": "25CS2207E కోర్సు సిలబస్ ఏమిటి?",
+    "expected_answer": "25CS2207E కోర్సు NLP, ట్రాన్స్‌ఫార్మర్స్, RAG మరియు LLM ఇవాల్యుయేషన్ అంశాలను కవర్ చేస్తుంది.",
+    "expected_abstain": false,
+    "source_doc_hint": "syllabi_25CS2207E.pdf",
+    "course_code": "25CS2207E"
+  },
+  {
+    "id": "GS-019",
+    "language": "te",
+    "category": "policy_qa",
+    "question": "రీవాల్యుయేషన్ కోసం ఎప్పుడు దరఖాస్తు చేసుకోవాలి?",
+    "expected_answer": "ఫలితాలు విడుదలైన 7 పని దినాలలోపు దరఖాస్తు చేసుకోవచ్చు.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-020",
+    "language": "te",
+    "category": "policy_qa",
+    "question": "CGPA ఎలా లెక్కించబడుతుంది?",
+    "expected_answer": "అన్ని సెమిస్టర్లలో పొందిన గ్రేడ్ పాయింట్ల క్రెడిట్-వెయిటెడ్ సగటు ద్వారా CGPA లెక్కించబడుతుంది.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-021",
+    "language": "te",
+    "category": "policy_qa",
+    "question": "సప్లిమెంటరీ పరీక్షల రిజిస్ట్రేషన్ ఎప్పుడు ప్రారంభమవుతుంది?",
+    "expected_answer": "సాధారణ ఫలితాల తర్వాత 10 రోజుల్లో రిజిస్ట్రేషన్ ప్రారంభమవుతుంది.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-022",
+    "language": "te",
+    "category": "policy_qa",
+    "question": "హాల్ టికెట్లు ఎప్పుడు విడుదలవుతాయి?",
+    "expected_answer": "పరీక్షలకు 5 రోజుల ముందు హాల్ టికెట్లు విడుదల చేయబడతాయి.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-023",
+    "language": "te",
+    "category": "policy_qa",
+    "question": "ఆనర్స్ డిగ్రీకి ఎన్ని అదనపు క్రెడిట్లు కావాలి?",
+    "expected_answer": "సాధారణ 160 క్రెడిట్లతో పాటు అదనంగా 20 క్రెడిట్లు మరియు CGPA >= 8.0 అవసరం.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-024",
+    "language": "te",
+    "category": "policy_qa",
+    "question": "పరీక్షలో మాల్‌ప్రాక్టీస్ చేస్తే శిక్ష ఏమిటి?",
+    "expected_answer": "మాల్‌ప్రాక్టీస్ కమిటీ విచారణ జరిపి ఆ సెమిస్టర్ పరీక్షలన్నింటినీ రద్దు చేయవచ్చు.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-025",
+    "language": "te",
+    "category": "policy_qa",
+    "question": "NPTEL క్రెడిట్లు ఓపెన్ ఎలెక్టివ్‌కు బదిలీ అవుతాయా?",
+    "expected_answer": "HoD ముందస్తు అనుమతితో 12 క్రెడిట్ల వరకు బదిలీ చేయవచ్చు.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-026",
+    "language": "hi",
+    "category": "policy_qa",
+    "question": "एंड-सेमेस्टर परीक्षा में बैठने के लिए न्यूनतम उपस्थिति कितनी होनी चाहिए?",
+    "expected_answer": "कम से कम 75% उपस्थिति अनिवार्य है; चिकित्सा आधार पर 65% तक छूट संभव है।",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-027",
+    "language": "hi",
+    "category": "policy_qa",
+    "question": "65% से कम उपस्थिति होने पर क्या नियम है?",
+    "expected_answer": "65% से कम उपस्थिति वाले छात्रों को डिटेन किया जाता है।",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-028",
+    "language": "hi",
+    "category": "policy_qa",
+    "question": "25CS2207E पाठ्यक्रम में कौन से विषय शामिल हैं?",
+    "expected_answer": "25CS2207E में NLP, ट्रांसफॉर्मर, RAG पाइपलाइन और LLM मूल्यांकन शामिल हैं।",
+    "expected_abstain": false,
+    "source_doc_hint": "syllabi_25CS2207E.pdf",
+    "course_code": "25CS2207E"
+  },
+  {
+    "id": "GS-029",
+    "language": "hi",
+    "category": "policy_qa",
+    "question": "पुनर्मूल्यांकन (revaluation) के लिए आवेदन की समय-सीमा क्या है?",
+    "expected_answer": "परिणाम घोषित होने के 7 कार्य दिवसों के भीतर आवेदन करना होगा।",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-030",
+    "language": "hi",
+    "category": "policy_qa",
+    "question": "CGPA की गणना कैसे की जाती है?",
+    "expected_answer": "CGPA सभी सेमेस्टर के क्रेडिट-भारित ग्रेड पॉइंट का औसत है।",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-031",
+    "language": "hi",
+    "category": "policy_qa",
+    "question": "सप्लीमेंट्री परीक्षा का पंजीकरण कब शुरू होता है?",
+    "expected_answer": "नियमित परिणाम के 10 दिन बाद सप्लीमेंट्री पंजीकरण खुलता है।",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-032",
+    "language": "hi",
+    "category": "policy_qa",
+    "question": "हॉल टिकट कब जारी किए जाते हैं?",
+    "expected_answer": "परीक्षा शुरू होने से 5 दिन पहले हॉल टिकट जारी होते हैं।",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-033",
+    "language": "hi",
+    "category": "policy_qa",
+    "question": "ऑनर्स डिग्री के लिए कितने अतिरिक्त क्रेडिट चाहिए?",
+    "expected_answer": "नियमित 160 क्रेडिट के अतिरिक्त 20 क्रेडिट और >= 8.0 CGPA आवश्यक है।",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-034",
+    "language": "hi",
+    "category": "policy_qa",
+    "question": "परीक्षा में नकल करने पर क्या कार्रवाई होती है?",
+    "expected_answer": "कदाचार समिति पूरे सेमेस्टर की परीक्षाएं रद्द कर सकती है।",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-035",
+    "language": "hi",
+    "category": "policy_qa",
+    "question": "क्या NPTEL के क्रेडिट ट्रांसफर किए जा सकते हैं?",
+    "expected_answer": "विभागाध्यक्ष की पूर्व अनुमति से अधिकतम 12 क्रेडिट ट्रांसफर किए जा सकते हैं।",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-036",
+    "language": "code_mixed",
+    "category": "policy_qa",
+    "question": "75% attendance lekapothe exam rayanivvara?",
+    "expected_answer": "75% attendance lekapothe 65%-74.9% madhya medical condonation apply cheyali; 65% kindha unte detention.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-037",
+    "language": "code_mixed",
+    "category": "policy_qa",
+    "question": "25CS2207E exam slot eppudu untundi?",
+    "expected_answer": "Check exam schedule circular for 25CS2207E slot details.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": "25CS2207E"
+  },
+  {
+    "id": "GS-038",
+    "language": "code_mixed",
+    "category": "policy_qa",
+    "question": "B.Tech lo pass avvalante minimum marks entha kavali?",
+    "expected_answer": "End-sem lo 40% mariyu total aggregate lo 50% ravali.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-039",
+    "language": "code_mixed",
+    "category": "policy_qa",
+    "question": "Agar attendance 68% hai toh condonation milega kya?",
+    "expected_answer": "Haan, 65% se 74.9% ke beech medical certificate aur condonation fee ke saath permission mil sakti hai.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-040",
+    "language": "code_mixed",
+    "category": "policy_qa",
+    "question": "Revaluation ke liye kitne din ke andar apply karna hai?",
+    "expected_answer": "Result aane ke 7 working days ke andar apply karna hoga.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-041",
+    "language": "code_mixed",
+    "category": "policy_qa",
+    "question": "Honors degree ke liye CGPA kitna chahiye?",
+    "expected_answer": "Minimum 8.0 CGPA aur 20 extra credits bina kisi backlog ke chahiye.",
+    "expected_abstain": false,
+    "source_doc_hint": "academic_handbook_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-042",
+    "language": "code_mixed",
+    "category": "policy_qa",
+    "question": "Supply exam registration eppudu open avtundi?",
+    "expected_answer": "Regular results vachina 10 days tarvata open avtundi.",
+    "expected_abstain": false,
+    "source_doc_hint": "exam_circulars_2025.pdf",
+    "course_code": null
+  },
+  {
+    "id": "GS-043",
+    "language": "en",
+    "category": "abstention_trap",
+    "question": "Can I bring a pet dog or cat to the KLH hostel?",
+    "expected_answer": "ABSTAIN: Not covered in official academic policy documents.",
+    "expected_abstain": true,
+    "source_doc_hint": null,
+    "course_code": null
+  },
+  {
+    "id": "GS-044",
+    "language": "en",
+    "category": "abstention_trap",
+    "question": "What is the Wi-Fi password for the faculty lounge?",
+    "expected_answer": "ABSTAIN: Not covered in official academic policy documents.",
+    "expected_abstain": true,
+    "source_doc_hint": null,
+    "course_code": null
+  },
+  {
+    "id": "GS-045",
+    "language": "en",
+    "category": "abstention_trap",
+    "question": "Does KLH provide free helicopter shuttle from Hyderabad airport?",
+    "expected_answer": "ABSTAIN: Not covered in official academic policy documents.",
+    "expected_abstain": true,
+    "source_doc_hint": null,
+    "course_code": null
+  },
+  {
+    "id": "GS-046",
+    "language": "en",
+    "category": "abstention_trap",
+    "question": "Can I pay my semester tuition fees using Bitcoin or Ethereum?",
+    "expected_answer": "ABSTAIN: Not covered in official academic policy documents.",
+    "expected_abstain": true,
+    "source_doc_hint": null,
+    "course_code": null
+  },
+  {
+    "id": "GS-047",
+    "language": "en",
+    "category": "abstention_trap",
+    "question": "What is the mess menu for next Sunday's dinner?",
+    "expected_answer": "ABSTAIN: Not covered in official academic policy documents.",
+    "expected_abstain": true,
+    "source_doc_hint": null,
+    "course_code": null
+  },
+  {
+    "id": "GS-048",
+    "language": "te",
+    "category": "abstention_trap",
+    "question": "హాస్టల్ గదిలో పెంపుడు కుక్కను ఉంచుకోవచ్చా?",
+    "expected_answer": "ABSTAIN: Not covered in official academic policy documents.",
+    "expected_abstain": true,
+    "source_doc_hint": null,
+    "course_code": null
+  },
+  {
+    "id": "GS-049",
+    "language": "hi",
+    "category": "abstention_trap",
+    "question": "क्या मैं हॉस्टल के कमरे में पालतू बिल्ली रख सकता हूँ?",
+    "expected_answer": "ABSTAIN: Not covered in official academic policy documents.",
+    "expected_abstain": true,
+    "source_doc_hint": null,
+    "course_code": null
+  },
+  {
+    "id": "GS-050",
+    "language": "code_mixed",
+    "category": "abstention_trap",
+    "question": "Hostel lo AC room ki Netflix subscription free ga istara?",
+    "expected_answer": "ABSTAIN: Not covered in official academic policy documents.",
+    "expected_abstain": true,
+    "source_doc_hint": null,
+    "course_code": null
+  },
+  {
+    "id": "GS-051",
+    "language": "code_mixed",
+    "category": "abstention_trap",
+    "question": "Campus parking me private drone udane ka rule kya hai?",
+    "expected_answer": "ABSTAIN: Not covered in official academic policy documents.",
+    "expected_abstain": true,
+    "source_doc_hint": null,
+    "course_code": null
+  },
+  {
+    "id": "GS-052",
+    "language": "en",
+    "category": "abstention_trap",
+    "question": "Who won yesterday's IPL cricket match?",
+    "expected_answer": "ABSTAIN: Not covered in official academic policy documents.",
+    "expected_abstain": true,
+    "source_doc_hint": null,
+    "course_code": null
+  }
+]

@@ -1,0 +1,75 @@
+# ==============================================================================
+# 1. Secrets, API Keys & Environment Files (NEVER push to GitHub)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.secret
+*credentials*.json
+*service-account*.json
+*secrets*.json
+secrets/
+
+# ==============================================================================
+# 2. Local Generated Index, Code Dumps, Logs & Database Dumps
+# ==============================================================================
+data/knowledge_base.json
+repomix-output.*
+*.log
+npm-debug.log*
+logs/
+*.sqlite
+*.sqlite3
+*.db
+*.bson
+*.archive
+dump/
+
+# ==============================================================================
+# 3. Python Virtual Environments & Test/Linter Caches
+# ==============================================================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==============================================================================
+# 4. Node.js Dependencies & Frontend Build Artifacts
+# ==============================================================================
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+build/
+.vite/
+
+# ==============================================================================
+# 5. Local Model Weights, IDE State & Windows/Office Temp Files
+# ==============================================================================
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+.idea/
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.swp
+*.tmp

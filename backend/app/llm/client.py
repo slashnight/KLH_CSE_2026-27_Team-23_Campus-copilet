@@ -1,0 +1,265 @@
+"""OpenAI-SDK-compatible Ollama / cloud LLM client with MongoDB `llm_traces` & token analytics."""
+
+from __future__ import annotations
+
+import json
+import os
+import threading
+import time
+import urllib.request
+import uuid
+from datetime import datetime, timezone
+from typing import Any
+
+from openai import OpenAI
+from pydantic import BaseModel, Field
+
+from app.config import get_settings
+
+MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
+    "gemini-2.0-flash": (0.10, 0.40),
+    "gemini-1.5-flash": (0.075, 0.30),
+    "gpt-4o-mini": (0.15, 0.60),
+    "gpt-4o": (2.50, 10.00),
+    "llama-3.3-70b-versatile": (0.59, 0.79),
+}
+
+_PROVIDER_URLS = {
+    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "groq": "https://api.groq.com/openai/v1",
+}
+
+
+class LLMResponse(BaseModel):
+    request_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    content: str
+    provider: str
+    model: str
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    total_tokens: int = 0
+    latency_ms: float = 0.0
+    estimated_cost_usd: float = 0.0
+    timestamp: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
+    @property
+    def cost_usd(self) -> float:
+        return self.estimated_cost_usd
+
+
+def estimate_cost_usd(model: str, prompt_tokens: int, completion_tokens: int, provider: str = "") -> float:
+    if provider.lower() == "ollama" or model.startswith(("llama3.2", "ollama/", "qwen2.5")):
+        return 0.0
+    in_rate, out_rate = MODEL_PRICING_PER_1M.get(model.split("/")[-1], (0.15, 0.60))
+    return round((prompt_tokens * in_rate + completion_tokens * out_rate) / 1_000_000, 8)
+
+
+def _ollama_root(url: str) -> str:
+    root = url.rstrip("/")
+    return root[:-3] if root.endswith("/v1") else root
+
+
+def check_ollama_status(ollama_base_url: str, target_model: str) -> dict[str, Any]:
+    try:
+        with urllib.request.urlopen(f"{_ollama_root(ollama_base_url)}/api/tags", timeout=1.5) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        models = [str(m["name"]) for m in data.get("models", []) if m.get("name")]
+        base = target_model.split(":")[0].lower()
+        ready = any(m.lower() == target_model.lower() or m.split(":")[0].lower() == base for m in models)
+        return {"connected": True, "model_ready": ready, "models": models}
+    except Exception:
+        return {"connected": False, "model_ready": False, "models": []}
+
+
+def warm_ollama_model_background(ollama_base_url: str, model: str, keep_alive: str = "30m") -> None:
+    root = _ollama_root(ollama_base_url)
+
+    def _warmup() -> None:
+        try:
+            body = json.dumps({"model": model, "prompt": "", "keep_alive": keep_alive}).encode("utf-8")
+            req = urllib.request.Request(
+                f"{root}/api/generate", data=body, headers={"Content-Type": "application/json"}, method="POST"
+            )
+            with urllib.request.urlopen(req, timeout=120):
+                pass
+        except Exception:
+            pass
+
+    threading.Thread(target=_warmup, name="ollama-warmup", daemon=True).start()
+
+
+class AuditLogger:
+    def __init__(self, mongo_uri: str | None = None, db_name: str = "campus_copilot", collection_name: str = "llm_traces") -> None:
+        self._in_memory_logs: list[dict[str, Any]] = []
+        self._collection = None
+        if mongo_uri:
+            try:
+                from pymongo import DESCENDING, MongoClient
+
+                client = MongoClient(mongo_uri, serverSelectionTimeoutMS=1500)
+                client.admin.command("ping")
+                self._collection = client[db_name][collection_name]
+                self._collection.create_index([("timestamp", DESCENDING)])
+            except Exception:
+                self._collection = None
+
+    def log(self, record: dict[str, Any]) -> None:
+        self._in_memory_logs.append(record)
+        if self._collection is not None:
+            try:
+                self._collection.insert_one(dict(record))
+            except Exception:
+                pass
+
+    def get_daily_spend_usd(self) -> float:
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        if self._collection is not None:
+            try:
+                res = list(
+                    self._collection.aggregate(
+                        [{"$match": {"timestamp": {"$regex": f"^{today}"}}}, {"$group": {"_id": None, "total": {"$sum": "$estimated_cost_usd"}}}]
+                    )
+                )
+                if res:
+                    return float(res[0].get("total", 0.0))
+            except Exception:
+                pass
+        return sum(float(r.get("estimated_cost_usd", r.get("cost_usd", 0.0))) for r in self._in_memory_logs if str(r.get("timestamp", "")).startswith(today))
+
+    def get_token_stats(self, limit_recent: int = 10) -> dict[str, Any]:
+        """Return cumulative and recent per-call token usage for llama3.2 / LLM calls."""
+        if self._collection is not None:
+            try:
+                agg = list(
+                    self._collection.aggregate(
+                        [
+                            {
+                                "$group": {
+                                    "_id": None,
+                                    "total_calls": {"$sum": 1},
+                                    "total_prompt_tokens": {"$sum": "$prompt_tokens"},
+                                    "total_completion_tokens": {"$sum": "$completion_tokens"},
+                                    "total_tokens": {"$sum": "$total_tokens"},
+                                }
+                            }
+                        ]
+                    )
+                )
+                recent = list(self._collection.find({}, {"_id": 0}).sort("timestamp", -1).limit(max(1, limit_recent)))
+                totals = agg[0] if agg else {}
+                calls = int(totals.get("total_calls", 0))
+                tot = int(totals.get("total_tokens", 0))
+                return {
+                    "total_calls": calls,
+                    "total_prompt_tokens": int(totals.get("total_prompt_tokens", 0)),
+                    "total_completion_tokens": int(totals.get("total_completion_tokens", 0)),
+                    "total_tokens": tot,
+                    "avg_tokens_per_call": round(tot / calls, 1) if calls else 0.0,
+                    "last_call": recent[0] if recent else None,
+                    "recent_calls": recent,
+                }
+            except Exception:
+                pass
+
+        calls = len(self._in_memory_logs)
+        p_sum = sum(int(r.get("prompt_tokens", 0)) for r in self._in_memory_logs)
+        c_sum = sum(int(r.get("completion_tokens", 0)) for r in self._in_memory_logs)
+        tot = p_sum + c_sum
+        recent = list(reversed(self._in_memory_logs[-max(1, limit_recent) :]))
+        return {
+            "total_calls": calls,
+            "total_prompt_tokens": p_sum,
+            "total_completion_tokens": c_sum,
+            "total_tokens": tot,
+            "avg_tokens_per_call": round(tot / calls, 1) if calls else 0.0,
+            "last_call": recent[0] if recent else None,
+            "recent_calls": recent,
+        }
+
+    @property
+    def logs(self) -> list[dict[str, Any]]:
+        return list(self._in_memory_logs)
+
+
+class UnifiedLLMClient:
+    def __init__(self, audit_logger: AuditLogger | None = None) -> None:
+        self.settings = get_settings()
+        self.audit_logger = audit_logger or AuditLogger(
+            mongo_uri=self.settings.mongodb_uri if self.settings.app_env != "test" else None,
+            db_name=self.settings.mongodb_db,
+        )
+
+    def _build_sdk_client(self, provider: str) -> OpenAI:
+        prov = provider.lower().strip()
+        if prov == "ollama":
+            url = f"{_ollama_root(self.settings.ollama_base_url)}/v1"
+            return OpenAI(base_url=url, api_key="ollama", timeout=360.0, max_retries=0)
+        key_map = {
+            "gemini": self.settings.gemini_api_key,
+            "groq": self.settings.groq_api_key,
+            "openai": self.settings.openai_api_key,
+        }
+        if prov not in key_map:
+            raise ValueError(f"Unsupported LLM provider: {provider}")
+        if not key_map[prov]:
+            raise RuntimeError(f"{prov.upper()}_API_KEY is not configured.")
+        return OpenAI(base_url=_PROVIDER_URLS.get(prov), api_key=key_map[prov], timeout=45.0)
+
+    def generate(
+        self,
+        messages: list[dict[str, str]],
+        provider: str | None = None,
+        model: str | None = None,
+        temperature: float = 0.0,
+        top_p: float = 1.0,
+        max_tokens: int = 900,
+        response_format: dict[str, Any] | None = None,
+        trace_id: str | None = None,
+        request_id: str | None = None,
+    ) -> LLMResponse:
+        provider = (provider or self.settings.default_llm_provider).lower().strip()
+        model = model or self.settings.default_llm_model
+        req_id = request_id or trace_id or str(uuid.uuid4())
+        start = time.perf_counter()
+        prompt_tokens = completion_tokens = 0
+
+        try:
+            kwargs: dict[str, Any] = {
+                "model": model,
+                "messages": messages,
+                "temperature": temperature,
+                "top_p": top_p,
+                "max_tokens": max_tokens,
+            }
+            if response_format is not None:
+                kwargs["response_format"] = response_format
+            if provider == "ollama":
+                kwargs["extra_body"] = {"keep_alive": "30m"}
+            resp = self._build_sdk_client(provider).chat.completions.create(**kwargs)
+            content = (resp.choices[0].message.content or "") if resp.choices else ""
+            if getattr(resp, "usage", None) is not None:
+                prompt_tokens = int(getattr(resp.usage, "prompt_tokens", 0) or 0)
+                completion_tokens = int(getattr(resp.usage, "completion_tokens", 0) or 0)
+            # Fallback character-based token estimate only if an endpoint omits usage metadata
+            if prompt_tokens == 0 and messages:
+                prompt_tokens = max(1, sum(len(m.get("content", "")) for m in messages) // 4)
+            if completion_tokens == 0 and content:
+                completion_tokens = max(1, len(content) // 4)
+        except Exception as exc:
+            if os.getenv("ALLOW_OFFLINE_LLM_FALLBACK", "false").lower() != "true":
+                raise RuntimeError(f"LLM call failed for {provider}/{model}: {exc}") from exc
+            content = '{"answer": "Offline fallback mode active. Please verify with the KLH Academic Section.", "citations": [], "abstained": true}'
+
+        result = LLMResponse(
+            request_id=req_id,
+            content=content,
+            provider=provider,
+            model=model,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            total_tokens=prompt_tokens + completion_tokens,
+            latency_ms=round((time.perf_counter() - start) * 1000, 2),
+            estimated_cost_usd=estimate_cost_usd(model, prompt_tokens, completion_tokens, provider=provider),
+        )
+        self.audit_logger.log(result.model_dump(exclude={"content"}))
+        return result

@@ -1,0 +1,15 @@
+{
+  "name": "campus-policy-copilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multilingual Course & Campus Policy Copilot (Windows Native + Ollama llama3.2 + MongoDB)",
+  "scripts": {
+    "postinstall": "node scripts/setup.mjs",
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix frontend run build",
+    "test": ".venv\\Scripts\\python.exe -m pytest backend/tests -v",
+    "ingest": "node -e \"const {execFileSync}=require('child_process'); execFileSync('.venv/Scripts/python.exe',['-m','app.rag.ingest','--docs-dir','data/raw_pdfs'],{stdio:'inherit',env:{...process.env,PYTHONPATH:'backend'}})\""
+  }
+}
